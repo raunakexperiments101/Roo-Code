@@ -79,6 +79,7 @@ const App = () => {
 		cloudOrganizations,
 		renderContext,
 		mdmCompliant,
+		accentColor,
 	} = useExtensionState()
 
 	// Create a persistent state manager
@@ -239,6 +240,23 @@ const App = () => {
 			telemetryClient.capture(TelemetryEventName.MARKETPLACE_TAB_VIEWED)
 		}
 	}, [tab])
+
+	// Apply custom accent color if provided
+	useEffect(() => {
+		if (accentColor && accentColor.trim() !== "") {
+			// Apply the accent color to CSS custom properties
+			document.documentElement.style.setProperty("--roo-accent-color", accentColor)
+			// Override the default accent color with the custom one
+			document.documentElement.style.setProperty("--accent", accentColor)
+			document.documentElement.style.setProperty("--vscode-focusBorder", accentColor)
+		} else {
+			// Remove custom accent color if not set
+			document.documentElement.style.removeProperty("--roo-accent-color")
+			// Reset to default by removing the override
+			document.documentElement.style.removeProperty("--accent")
+			document.documentElement.style.removeProperty("--vscode-focusBorder")
+		}
+	}, [accentColor])
 
 	if (!didHydrateState) {
 		return null

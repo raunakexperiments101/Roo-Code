@@ -2090,6 +2090,7 @@ export class ClineProvider
 			openRouterImageGenerationSelectedModel,
 			openRouterUseMiddleOutTransform,
 			featureRoomoteControlEnabled,
+			accentColor: vscode.workspace.getConfiguration("roo-cline").get<string>("accentColor") || undefined,
 		}
 	}
 

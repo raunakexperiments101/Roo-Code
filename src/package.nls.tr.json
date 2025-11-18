@@ -44,4 +44,6 @@
 	"settings.apiRequestTimeout.description": "API yanıtları için beklenecek maksimum süre (saniye cinsinden) (0 = zaman aşımı yok, 1-3600s, varsayılan: 600s). LM Studio ve Ollama gibi daha fazla işlem süresi gerektirebilecek yerel sağlayıcılar için daha yüksek değerler önerilir.",
 	"settings.newTaskRequireTodos.description": "new_task aracıyla yeni görevler oluştururken todos parametresini gerekli kıl",
 	"settings.codeIndex.embeddingBatchSize.description": "Kod indeksleme sırasında gömme işlemleri için toplu iş boyutu. Bunu API sağlayıcınızın sınırlarına göre ayarlayın. Varsayılan 60'tır."
+	"settings.accentColor.description": "Custom accent color for theming. Supports hex (#FF5733), rgb (rgb(255, 87, 51)), rgba, hsl, or hsla formats. Leave empty to use the default theme accent color.",
+	"settings.accentColor.patternErrorMessage": "Please enter a valid color in hex (#FF5733), rgb (rgb(255, 87, 51)), rgba, hsl, or hsla format."
 }
