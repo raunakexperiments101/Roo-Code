@@ -931,6 +931,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 							this.interactiveAsk = message
 							this.emit(RooCodeEventName.TaskInteractive, this.taskId)
 							provider?.postMessageToWebview({ type: "interactionRequired" })
+							// Notify user that agent needs input
+							provider?.notifyAgentBlocked(this.taskId, type, text)
 						}
 					}, statusMutationTimeout),
 				)
@@ -942,6 +944,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						if (message) {
 							this.resumableAsk = message
 							this.emit(RooCodeEventName.TaskResumable, this.taskId)
+							// Notify user that agent needs resume confirmation
+							provider?.notifyAgentBlocked(this.taskId, type, text)
 						}
 					}, statusMutationTimeout),
 				)
@@ -953,6 +957,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						if (message) {
 							this.idleAsk = message
 							this.emit(RooCodeEventName.TaskIdle, this.taskId)
+							// Notify user that agent needs manual intervention
+							provider?.notifyAgentBlocked(this.taskId, type, text)
 						}
 					}, statusMutationTimeout),
 				)
