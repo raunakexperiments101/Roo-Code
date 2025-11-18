@@ -204,6 +204,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
+		accentColor,
 	} = cachedState
 
 	const apiConfiguration = useMemo(() => cachedState.apiConfiguration ?? {}, [cachedState.apiConfiguration])
@@ -391,19 +392,20 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					alwaysAllowUpdateTodoList,
 					alwaysAllowFollowupQuestions: alwaysAllowFollowupQuestions ?? false,
 					followupAutoApproveTimeoutMs,
-					condensingApiConfigId: condensingApiConfigId || "",
-					includeTaskHistoryInEnhance: includeTaskHistoryInEnhance ?? true,
-					reasoningBlockCollapsed: reasoningBlockCollapsed ?? true,
-					includeCurrentTime: includeCurrentTime ?? true,
-					includeCurrentCost: includeCurrentCost ?? true,
-					maxGitStatusFiles: maxGitStatusFiles ?? 0,
-					profileThresholds,
-					openRouterImageApiKey,
-					openRouterImageGenerationSelectedModel,
-					experiments,
-					customSupportPrompts,
-				},
-			})
+				condensingApiConfigId: condensingApiConfigId || "",
+				includeTaskHistoryInEnhance: includeTaskHistoryInEnhance ?? true,
+				reasoningBlockCollapsed: reasoningBlockCollapsed ?? true,
+				includeCurrentTime: includeCurrentTime ?? true,
+				includeCurrentCost: includeCurrentCost ?? true,
+				maxGitStatusFiles: maxGitStatusFiles ?? 0,
+				profileThresholds,
+				openRouterImageApiKey,
+				openRouterImageGenerationSelectedModel,
+				experiments,
+				customSupportPrompts,
+				accentColor: accentColor || "",
+			},
+		})
 
 			// These have more complex logic so they aren't (yet) handled
 			// by the `updateSettings` message.
@@ -805,6 +807,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					{activeTab === "ui" && (
 						<UISettings
 							reasoningBlockCollapsed={reasoningBlockCollapsed ?? true}
+							accentColor={accentColor}
 							setCachedStateField={setCachedStateField}
 						/>
 					)}
