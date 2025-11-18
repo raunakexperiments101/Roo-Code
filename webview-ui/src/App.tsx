@@ -79,6 +79,7 @@ const App = () => {
 		cloudOrganizations,
 		renderContext,
 		mdmCompliant,
+		accentColor,
 	} = useExtensionState()
 
 	// Create a persistent state manager
@@ -223,6 +224,20 @@ const App = () => {
 		// Log initialization for debugging
 		console.debug("App initialized with source map support")
 	}, [])
+
+	// Apply custom accent color if set
+	useEffect(() => {
+		if (accentColor && accentColor.trim() !== "") {
+			// Validate hex color format
+			const isValidHex = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(accentColor.trim())
+			if (isValidHex) {
+				document.documentElement.style.setProperty("--accent", accentColor.trim())
+			}
+		} else {
+			// Reset to default if empty
+			document.documentElement.style.removeProperty("--accent")
+		}
+	}, [accentColor])
 
 	// Focus the WebView when non-interactive content is clicked (only in editor/tab mode)
 	useAddNonInteractiveClickListener(

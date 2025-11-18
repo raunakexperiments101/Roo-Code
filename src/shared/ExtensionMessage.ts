@@ -283,6 +283,7 @@ export type ExtensionState = Pick<
 	| "includeCurrentTime"
 	| "includeCurrentCost"
 	| "maxGitStatusFiles"
+	| "accentColor"
 > & {
 	version: string
 	clineMessages: ClineMessage[]
