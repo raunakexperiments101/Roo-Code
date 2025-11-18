@@ -44,4 +44,6 @@
 	"settings.apiRequestTimeout.description": "Tempo massimo in secondi di attesa per le risposte API (0 = nessun timeout, 1-3600s, predefinito: 600s). Valori più alti sono consigliati per provider locali come LM Studio e Ollama che potrebbero richiedere più tempo di elaborazione.",
 	"settings.newTaskRequireTodos.description": "Richiedere il parametro todos quando si creano nuove attività con lo strumento new_task",
 	"settings.codeIndex.embeddingBatchSize.description": "La dimensione del batch per le operazioni di embedding durante l'indicizzazione del codice. Regola questo in base ai limiti del tuo provider API. Il valore predefinito è 60."
+	"settings.accentColor.description": "Custom accent color for theming. Supports hex (#FF5733), rgb (rgb(255, 87, 51)), rgba, hsl, or hsla formats. Leave empty to use the default theme accent color.",
+	"settings.accentColor.patternErrorMessage": "Please enter a valid color in hex (#FF5733), rgb (rgb(255, 87, 51)), rgba, hsl, or hsla format."
 }
