@@ -150,6 +150,12 @@
 		"mode_exported": "Mode '{{mode}}' exported successfully",
 		"mode_imported": "Mode imported successfully"
 	},
+	"notifications": {
+		"agent_needs_input": "Roo Code needs your input to continue",
+		"agent_needs_intervention": "Roo Code needs manual intervention",
+		"agent_needs_resume_confirmation": "Roo Code is waiting for confirmation to resume",
+		"open_roo_code": "Open Roo Code"
+	},
 	"answers": {
 		"yes": "Yes",
 		"no": "No",
